@@ -40,7 +40,7 @@ class StringDisplayUtils {
         for (int i = 0; i < s.length(); i++) {
             if (s.charAt(i) == '\033') {  // skip ANSI escape sequences
                 while (i < s.length() && s.charAt(i) != 'm') i++;
-                i++;  // skip the 'm' character
+                continue;  // the for-loop's i++ skips the 'm' or ends the loop
             }
             totalLength += getCharDisplayLength(s.charAt(i));
             if (totalLength > maxDisplayLength) {
